@@ -21,6 +21,9 @@
             --light: #ecf0f1;
             --dark: #2c3e50;
             --success: #2ecc71;
+            --html-color: #e44d26;
+            --css-color: #264de4;
+            --js-color: #f0db4f;
         }
         
         body {
@@ -236,9 +239,184 @@
             color: var(--primary);
         }
         
+        /* Conceitos das Tecnologias */
+        .concepts {
+            background-color: #f5f7fa;
+        }
+        
+        .concepts-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        .concepts-intro p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .technologies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .tech-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tech-header {
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+        
+        .tech-header.html {
+            background-color: var(--html-color);
+        }
+        
+        .tech-header.css {
+            background-color: var(--css-color);
+        }
+        
+        .tech-header.js {
+            background-color: var(--js-color);
+            color: #333;
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .tech-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .tech-body {
+            padding: 30px;
+        }
+        
+        .tech-body p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .tech-features {
+            margin-top: 20px;
+        }
+        
+        .tech-features h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .tech-features ul {
+            list-style: none;
+        }
+        
+        .tech-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+        
+        .tech-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .tech-features li i {
+            margin-right: 10px;
+        }
+        
+        .html-feature i {
+            color: var(--html-color);
+        }
+        
+        .css-feature i {
+            color: var(--css-color);
+        }
+        
+        .js-feature i {
+            color: var(--js-color);
+        }
+        
+        .analogy {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-top: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .analogy h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .house-analogy {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .house-part {
+            text-align: center;
+            flex: 1;
+            padding: 0 20px;
+        }
+        
+        .house-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .house-icon.html {
+            color: var(--html-color);
+        }
+        
+        .house-icon.css {
+            color: var(--css-color);
+        }
+        
+        .house-icon.js {
+            color: var(--js-color);
+        }
+        
+        .house-part h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .house-part p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .analogy-arrow {
+            font-size: 2rem;
+            color: #ccc;
+        }
+        
         /* Módulos do Curso */
         .modules {
-            background-color: #f5f7fa;
+            background-color: white;
         }
         
         .modules-grid {
@@ -412,6 +590,7 @@
                 grid-template-columns: 1fr;
             }
             
+            .technologies-grid,
             .modules-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -422,6 +601,16 @@
             
             .section-title h2 {
                 font-size: 2rem;
+            }
+            
+            .house-analogy {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .analogy-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
             }
         }
         
@@ -446,6 +635,7 @@
                 font-size: 1rem;
             }
             
+            .technologies-grid,
             .modules-grid {
                 grid-template-columns: 1fr;
             }
@@ -484,6 +674,7 @@
                 <ul>
                     <li><a href="#home">Início</a></li>
                     <li><a href="#about">Sobre o Curso</a></li>
+                    <li><a href="#concepts">O que é HTML, CSS e JS?</a></li>
                     <li><a href="#modules">Módulos</a></li>
                     <li><a href="#instructor">Instrutor</a></li>
                     <li><a href="#contact">Contato</a></li>
@@ -499,7 +690,7 @@
             <h1>Domine as Tecnologias Web</h1>
             <p>Aprenda HTML, CSS e JavaScript do zero e construa sites interativos e responsivos. Curso 100% prático com projetos reais e suporte especializado.</p>
             <div class="hero-btns">
-                <a href="#modules" class="btn">Ver Módulos</a>
+                <a href="#concepts" class="btn">Conheça as Tecnologias</a>
                 <a href="#" class="btn btn-accent">Inscreva-se Agora</a>
             </div>
         </div>
@@ -548,6 +739,138 @@
         </div>
     </section>
 
+    <!-- Conceitos das Tecnologias -->
+    <section class="concepts" id="concepts">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que é HTML, CSS e JavaScript?</h2>
+                <p>Conheça as três tecnologias fundamentais para criação de sites e aplicações web.</p>
+            </div>
+            
+            <div class="concepts-intro">
+                <p>HTML, CSS e JavaScript formam a base de toda a web moderna. Cada uma tem uma função específica e trabalham juntas para criar sites funcionais, bonitos e interativos. Vamos entender o papel de cada uma:</p>
+            </div>
+            
+            <div class="technologies-grid">
+                <!-- HTML -->
+                <div class="tech-card">
+                    <div class="tech-header html">
+                        <div class="tech-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h3>HTML</h3>
+                        <p>HyperText Markup Language</p>
+                    </div>
+                    <div class="tech-body">
+                        <p><strong>HTML é a estrutura básica de toda página web.</strong> É uma linguagem de marcação que define o conteúdo e a estrutura de uma página, como títulos, parágrafos, imagens, links e formulários.</p>
+                        
+                        <div class="tech-features">
+                            <h4>Características principais:</h4>
+                            <ul>
+                                <li class="html-feature"><i class="fas fa-check"></i> Define a estrutura do conteúdo</li>
+                                <li class="html-feature"><i class="fas fa-check"></i> Usa tags para marcar elementos</li>
+                                <li class="html-feature"><i class="fas fa-check"></i> É interpretado pelos navegadores</li>
+                                <li class="html-feature"><i class="fas fa-check"></i> Cria a base sobre a qual CSS e JS atuam</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Pense no HTML como o esqueleto de um site - ele dá forma e suporte, mas ainda não tem estilo ou interatividade.</p>
+                    </div>
+                </div>
+                
+                <!-- CSS -->
+                <div class="tech-card">
+                    <div class="tech-header css">
+                        <div class="tech-icon">
+                            <i class="fab fa-css3-alt"></i>
+                        </div>
+                        <h3>CSS</h3>
+                        <p>Cascading Style Sheets</p>
+                    </div>
+                    <div class="tech-body">
+                        <p><strong>CSS é responsável pela aparência visual das páginas web.</strong> É uma linguagem de estilo que controla cores, fontes, layouts, espaçamentos e todos os aspectos visuais de um site.</p>
+                        
+                        <div class="tech-features">
+                            <h4>Características principais:</h4>
+                            <ul>
+                                <li class="css-feature"><i class="fas fa-check"></i> Define o estilo e aparência</li>
+                                <li class="css-feature"><i class="fas fa-check"></i> Controla layout e posicionamento</li>
+                                <li class="css-feature"><i class="fas fa-check"></i> Permite designs responsivos</li>
+                                <li class="css-feature"><i class="fas fa-check"></i> Trabalha em conjunto com o HTML</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Se o HTML é o esqueleto, o CSS é a pele, roupas e maquiagem - tudo que torna o site visualmente atraente.</p>
+                    </div>
+                </div>
+                
+                <!-- JavaScript -->
+                <div class="tech-card">
+                    <div class="tech-header js">
+                        <div class="tech-icon">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <h3>JavaScript</h3>
+                        <p>Linguagem de Programação</p>
+                    </div>
+                    <div class="tech-body">
+                        <p><strong>JavaScript adiciona interatividade e comportamento dinâmico.</strong> É uma linguagem de programação que permite criar conteúdos atualizados dinamicamente, animações, jogos e aplicações web complexas.</p>
+                        
+                        <div class="tech-features">
+                            <h4>Características principais:</h4>
+                            <ul>
+                                <li class="js-feature"><i class="fas fa-check"></i> Adiciona interatividade</li>
+                                <li class="js-feature"><i class="fas fa-check"></i> Manipula conteúdo dinamicamente</li>
+                                <li class="js-feature"><i class="fas fa-check"></i> Valida formulários</li>
+                                <li class="js-feature"><i class="fas fa-check"></i> Cria animações e efeitos</li>
+                            </ul>
+                        </div>
+                        
+                        <p>Se continuarmos com a analogia, JavaScript seria o sistema nervoso - permite movimento, reação a estímulos e comportamentos complexos.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analogia -->
+            <div class="analogy">
+                <h3>Como eles trabalham juntos?</h3>
+                <div class="house-analogy">
+                    <div class="house-part">
+                        <div class="house-icon html">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>HTML é a Estrutura</h4>
+                        <p>Como as paredes, teto e fundação de uma casa. Define onde ficam os cômodos (seções), portas (links) e janelas (imagens).</p>
+                    </div>
+                    
+                    <div class="analogy-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    
+                    <div class="house-part">
+                        <div class="house-icon css">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h4>CSS é o Design</h4>
+                        <p>Como a pintura, decoração e paisagismo. Define cores, texturas, disposição dos móveis e torna a casa bonita e aconchegante.</p>
+                    </div>
+                    
+                    <div class="analogy-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    
+                    <div class="house-part">
+                        <div class="house-icon js">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>JavaScript é a Funcionalidade</h4>
+                        <p>Como a instalação elétrica, encanamento e sistemas inteligentes. Permite que as luzes acendam, a torneira funcione e o alarme toque.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Módulos do Curso -->
     <section class="modules" id="modules">
         <div class="container">
@@ -559,7 +882,7 @@
             <div class="modules-grid">
                 <!-- Módulo HTML -->
                 <div class="module-card">
-                    <div class="module-header" style="background-color: #e44d26;">
+                    <div class="module-header" style="background-color: var(--html-color);">
                         <h3>HTML5</h3>
                         <p>Estrutura da Web</p>
                     </div>
@@ -573,13 +896,13 @@
                             <li><i class="fas fa-check"></i> Acessibilidade web</li>
                             <li><i class="fas fa-check"></i> SEO básico</li>
                         </ul>
-                        <a href="#" class="btn" style="background-color: #e44d26;">Saiba Mais</a>
+                        <a href="#" class="btn" style="background-color: var(--html-color);">Saiba Mais</a>
                     </div>
                 </div>
                 
                 <!-- Módulo CSS -->
                 <div class="module-card">
-                    <div class="module-header" style="background-color: #264de4;">
+                    <div class="module-header" style="background-color: var(--css-color);">
                         <h3>CSS3</h3>
                         <p>Estilização e Design</p>
                     </div>
@@ -593,13 +916,13 @@
                             <li><i class="fas fa-check"></i> Pré-processadores (SASS)</li>
                             <li><i class="fas fa-check"></i> Frameworks CSS</li>
                         </ul>
-                        <a href="#" class="btn" style="background-color: #264de4;">Saiba Mais</a>
+                        <a href="#" class="btn" style="background-color: var(--css-color);">Saiba Mais</a>
                     </div>
                 </div>
                 
                 <!-- Módulo JavaScript -->
                 <div class="module-card">
-                    <div class="module-header" style="background-color: #f0db4f; color: #333;">
+                    <div class="module-header" style="background-color: var(--js-color); color: #333;">
                         <h3>JavaScript</h3>
                         <p>Interatividade e Lógica</p>
                     </div>
@@ -613,7 +936,7 @@
                             <li><i class="fas fa-check"></i> ES6+ (modern JavaScript)</li>
                             <li><i class="fas fa-check"></i> Projetos práticos</li>
                         </ul>
-                        <a href="#" class="btn" style="background-color: #f0db4f; color: #333;">Saiba Mais</a>
+                        <a href="#" class="btn" style="background-color: var(--js-color); color: #333;">Saiba Mais</a>
                     </div>
                 </div>
             </div>
@@ -678,9 +1001,9 @@
                     <ul>
                         <li><a href="#home">Início</a></li>
                         <li><a href="#about">Sobre o Curso</a></li>
+                        <li><a href="#concepts">HTML, CSS e JS</a></li>
                         <li><a href="#modules">Módulos</a></li>
                         <li><a href="#instructor">Instrutor</a></li>
-                        <li><a href="#">Preços</a></li>
                         <li><a href="#">Blog</a></li>
                     </ul>
                 </div>
@@ -751,6 +1074,25 @@
                     });
                 }
             });
+        });
+        
+        // Efeito de digitação no título
+        const heroTitle = document.querySelector('.hero h1');
+        const originalText = heroTitle.textContent;
+        heroTitle.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                heroTitle.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        
+        // Inicia o efeito de digitação após carregar a página
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 500);
         });
     </script>
 </body>
