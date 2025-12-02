@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDev Academy - Curso de HTML, CSS e JavaScript</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e Estilos Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 100px;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--light);
+        }
+        
+        .hero-btns {
+            margin-top: 30px;
+        }
+        
+        .hero-btns .btn {
+            margin: 0 10px;
+        }
+        
+        /* Sobre o Curso */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .feature h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Módulos do Curso */
+        .modules {
+            background-color: #f5f7fa;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .module-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .module-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .module-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .module-body {
+            padding: 25px;
+        }
+        
+        .module-body ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .module-body ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .module-body ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .module-body ul li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        /* Instrutor */
+        .instructor-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .instructor-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructor-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .instructor-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .instructor-info p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .instructor-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: block;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column p, .footer-column li {
+            color: #bbb;
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .about-content,
+            .instructor-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .modules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .instructor-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero-btns .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">WebDev<span>Academy</span></div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Sobre o Curso</a></li>
+                    <li><a href="#modules">Módulos</a></li>
+                    <li><a href="#instructor">Instrutor</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                    <li><a href="#" class="btn">Inscreva-se</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Domine as Tecnologias Web</h1>
+            <p>Aprenda HTML, CSS e JavaScript do zero e construa sites interativos e responsivos. Curso 100% prático com projetos reais e suporte especializado.</p>
+            <div class="hero-btns">
+                <a href="#modules" class="btn">Ver Módulos</a>
+                <a href="#" class="btn btn-accent">Inscreva-se Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre o Curso -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre o Curso</h2>
+                <p>Um curso completo para quem quer iniciar na programação web e construir uma carreira sólida como desenvolvedor front-end.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Transforme suas ideias em realidade digital</h3>
+                    <p>Nosso curso de desenvolvimento web é projetado para ensinar desde os fundamentos até as técnicas mais avançadas de HTML, CSS e JavaScript.</p>
+                    <p>Com uma abordagem prática e baseada em projetos, você vai aprender criando sites reais, desde páginas estáticas até aplicações web interativas.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-laptop-code"></i>
+                            <h4>100% Online</h4>
+                            <p>Aprenda no seu próprio ritmo, de qualquer lugar.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Certificado</h4>
+                            <p>Certificado reconhecido ao concluir o curso.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h4>Comunidade</h4>
+                            <p>Interaja com outros alunos e instrutores.</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-project-diagram"></i>
+                            <h4>Projetos Práticos</h4>
+                            <p>Construa um portfólio com projetos reais.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="Desenvolvimento Web" style="width:100%; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulos do Curso -->
+    <section class="modules" id="modules">
+        <div class="container">
+            <div class="section-title">
+                <h2>Módulos do Curso</h2>
+                <p>Nosso currículo completo dividido em 3 módulos principais para uma aprendizagem progressiva e eficaz.</p>
+            </div>
+            
+            <div class="modules-grid">
+                <!-- Módulo HTML -->
+                <div class="module-card">
+                    <div class="module-header" style="background-color: #e44d26;">
+                        <h3>HTML5</h3>
+                        <p>Estrutura da Web</p>
+                    </div>
+                    <div class="module-body">
+                        <p>Fundamentos da estruturação de páginas web com HTML5 semântico.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Tags e elementos HTML</li>
+                            <li><i class="fas fa-check"></i> Formulários e inputs</li>
+                            <li><i class="fas fa-check"></i> Tabelas e listas</li>
+                            <li><i class="fas fa-check"></i> HTML5 semântico</li>
+                            <li><i class="fas fa-check"></i> Acessibilidade web</li>
+                            <li><i class="fas fa-check"></i> SEO básico</li>
+                        </ul>
+                        <a href="#" class="btn" style="background-color: #e44d26;">Saiba Mais</a>
+                    </div>
+                </div>
+                
+                <!-- Módulo CSS -->
+                <div class="module-card">
+                    <div class="module-header" style="background-color: #264de4;">
+                        <h3>CSS3</h3>
+                        <p>Estilização e Design</p>
+                    </div>
+                    <div class="module-body">
+                        <p>Domine a estilização de páginas web com CSS3 moderno e responsivo.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Seletores e propriedades</li>
+                            <li><i class="fas fa-check"></i> Flexbox e Grid Layout</li>
+                            <li><i class="fas fa-check"></i> Animações e transições</li>
+                            <li><i class="fas fa-check"></i> Design responsivo</li>
+                            <li><i class="fas fa-check"></i> Pré-processadores (SASS)</li>
+                            <li><i class="fas fa-check"></i> Frameworks CSS</li>
+                        </ul>
+                        <a href="#" class="btn" style="background-color: #264de4;">Saiba Mais</a>
+                    </div>
+                </div>
+                
+                <!-- Módulo JavaScript -->
+                <div class="module-card">
+                    <div class="module-header" style="background-color: #f0db4f; color: #333;">
+                        <h3>JavaScript</h3>
+                        <p>Interatividade e Lógica</p>
+                    </div>
+                    <div class="module-body">
+                        <p>Adicione interatividade e lógica às suas páginas com JavaScript.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Sintaxe e fundamentos</li>
+                            <li><i class="fas fa-check"></i> DOM Manipulation</li>
+                            <li><i class="fas fa-check"></i> Eventos e listeners</li>
+                            <li><i class="fas fa-check"></i> Fetch API e AJAX</li>
+                            <li><i class="fas fa-check"></i> ES6+ (modern JavaScript)</li>
+                            <li><i class="fas fa-check"></i> Projetos práticos</li>
+                        </ul>
+                        <a href="#" class="btn" style="background-color: #f0db4f; color: #333;">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instrutor -->
+    <section id="instructor">
+        <div class="container">
+            <div class="section-title">
+                <h2>Instrutor</h2>
+                <p>Conheça o profissional que vai guiar você nessa jornada de aprendizado.</p>
+            </div>
+            
+            <div class="instructor-container">
+                <div class="instructor-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Instrutor do Curso">
+                </div>
+                <div class="instructor-info">
+                    <h3>Carlos Silva</h3>
+                    <p>Desenvolvedor Front-end com mais de 10 anos de experiência, especializado em HTML, CSS e JavaScript.</p>
+                    <p>Já trabalhou em empresas como Google, Facebook e várias startups de tecnologia, contribuindo para projetos que impactam milhões de usuários.</p>
+                    <p>Como instrutor, já ajudou mais de 5.000 alunos a darem seus primeiros passos no desenvolvimento web.</p>
+                    
+                    <div class="instructor-stats">
+                        <div class="stat">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Anos de Experiência</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5.000+</span>
+                            <span class="stat-label">Alunos Formados</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Projetos Desenvolvidos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>WebDev Academy</h3>
+                    <p>Transformamos iniciantes em desenvolvedores web competentes através de cursos práticos e atualizados.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre o Curso</a></li>
+                        <li><a href="#modules">Módulos</a></li>
+                        <li><a href="#instructor">Instrutor</a></li>
+                        <li><a href="#">Preços</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-envelope"></i> contato@webdevacademy.com</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP - Brasil</p>
+                    
+                    <h3 style="margin-top: 20px;">Inscreva-se na Newsletter</h3>
+                    <form id="newsletter-form" style="margin-top: 10px;">
+                        <input type="email" placeholder="Seu e-mail" style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #555; background-color: rgba(255,255,255,0.1); color: white; margin-bottom: 10px;">
+                        <button type="submit" class="btn" style="width: 100%;">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 WebDev Academy. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // Fechar menu ao clicar em um link (em dispositivos móveis)
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    nav.style.display = 'none';
+                }
+            });
+        });
+        
+        // Newsletter form
+        const newsletterForm = document.getElementById('newsletter-form');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            if (email) {
+                alert(`Obrigado por se inscrever! Em breve você receberá novidades no e-mail: ${email}`);
+                newsletterForm.reset();
+            }
+        });
+        
+        // Scroll suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
